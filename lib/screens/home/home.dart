@@ -12,6 +12,16 @@ class _HomeState extends State<HomeStateful> {
   int _current = 0;
   int _currentNavigationBar = 0;
 
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  void _handleOpenSidebar() {
+    _scaffoldKey.currentState?.openDrawer();
+  }
+
+  void _handleCloseSidebar() {
+    _scaffoldKey.currentState?.closeDrawer();
+  }
+
   void _switchNavigation(int index) {
     setState(() {
       _currentNavigationBar = index;
@@ -30,6 +40,7 @@ class _HomeState extends State<HomeStateful> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
@@ -42,16 +53,123 @@ class _HomeState extends State<HomeStateful> {
               _buildMainMenu(),
               const SizedBox(height: 36),
               _buildOffersSection("Penawaran Untukmu"),
-              const SizedBox(height: 14),
+              const SizedBox(height: 28),
               _buildOrderAgainSection("Pesan Lagi"),
-              const SizedBox(height: 0),
               _buildOrderAgainSection("Cobain Makanan Baru"),
-              const SizedBox(height: 0),
               _buildOffersSection("Penawaran Untukmu"),
             ],
           ),
         ),
       ),
+
+      drawer: Drawer(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 72),
+          child: ListView(
+            scrollDirection: Axis.vertical,
+            padding: EdgeInsets.zero,
+            children: [
+              SizedBox(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  spacing: 12,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "AA",
+                          style: TextStyle(
+                            color: Colors.black87,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    Flexible(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        spacing: 1,
+                        children: [
+                          Text(
+                            "Andi andi",
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+
+                          Text(
+                            "ID : 717313",
+                            style: TextStyle(
+                              color: Colors.black54,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              Container(
+                padding: EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: Colors.black12, width: 2),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    _buildListItemSidebar(
+                      "Wallet",
+                      () {},
+                      optionalIcon: Icons.wallet_outlined,
+                    ),
+                    _buildListItemSidebar(
+                      "Alamat",
+                      () {},
+                      optionalIcon: Icons.location_on_outlined,
+                    ),
+                    _buildListItemSidebar(
+                      "Promo",
+                      () {},
+                      optionalIcon: Icons.discount_outlined,
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              SizedBox(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildListItemSidebar("Bahasa", () {}),
+                    _buildListItemSidebar("Riwayat Pesanan", () {}),
+                    _buildListItemSidebar("Pemberitahuan", () {}),
+                    _buildListItemSidebar("Syarat dan Ketentuan", () {}),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+
       bottomNavigationBar: NavigationBar(
         elevation: 0,
         height: 80,
@@ -77,6 +195,32 @@ class _HomeState extends State<HomeStateful> {
     );
   }
 
+  Widget _buildListItemSidebar(
+    String textItem,
+    VoidCallback handler, {
+    IconData? optionalIcon,
+  }) {
+    return SizedBox(
+      height: 52,
+      child: ListTile(
+        leading: optionalIcon != null
+            ? Icon(optionalIcon, color: Colors.green, size: 28)
+            : null,
+        title: Text(
+          textItem,
+          style: TextStyle(
+            color: Colors.black87,
+            fontWeight: optionalIcon != null
+                ? FontWeight.w600
+                : FontWeight.w500,
+            fontSize: 15,
+          ),
+        ),
+        onTap: handler,
+      ),
+    );
+  }
+
   // ===========================
   // 🧩 Sub-Widgets
   // ===========================
@@ -89,20 +233,26 @@ class _HomeState extends State<HomeStateful> {
           spacing: 16,
           children: [
             // Profile Circle
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(150),
-                color: Colors.grey[200],
-              ),
-              child: const Center(
-                child: Text(
-                  "AA",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black54,
+            InkWell(
+              onTap: () {
+                print("Sidebar is open!");
+                _handleOpenSidebar();
+              },
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(150),
+                  color: Colors.grey[200],
+                ),
+                child: const Center(
+                  child: Text(
+                    "AA",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black54,
+                    ),
                   ),
                 ),
               ),
@@ -173,25 +323,28 @@ class _HomeState extends State<HomeStateful> {
   }
 
   Widget _buildMainMenu() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _buildMenuButton("Buroq\n Food"),
-        _buildMenuButton("Buroq\n Ride"),
-        _buildMenuButton("Buroq\n  Pay"),
-        InkWell(
-          onTap: () => debugPrint("QR Clicked!"),
-          child: Container(
-            width: 85,
-            height: 85,
-            decoration: BoxDecoration(
-              border: Border.all(width: 2, color: Colors.green),
-              borderRadius: BorderRadius.circular(10),
+    return SizedBox(
+      height: 85,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          _buildMenuButton("Buroq\n Food"),
+          _buildMenuButton("Buroq\n Ride"),
+          _buildMenuButton("Buroq\n  Pay"),
+          InkWell(
+            onTap: () => debugPrint("QR Clicked!"),
+            child: Container(
+              width: 85,
+              height: 85,
+              decoration: BoxDecoration(
+                border: Border.all(width: 2, color: Colors.green),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.qr_code_2, size: 70, color: Colors.green),
             ),
-            child: const Icon(Icons.qr_code_2, size: 70, color: Colors.green),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -199,6 +352,7 @@ class _HomeState extends State<HomeStateful> {
     return Container(
       width: 85,
       height: 85,
+      margin: EdgeInsets.only(right: 12),
       decoration: BoxDecoration(
         border: Border.all(width: 2, color: Colors.green),
         borderRadius: BorderRadius.circular(10),
@@ -239,13 +393,30 @@ class _HomeState extends State<HomeStateful> {
           ],
         ),
         const SizedBox(height: 16),
-        Container(
-          width: double.infinity,
-          height: 170,
-          decoration: BoxDecoration(
-            color: Colors.grey[400],
-            borderRadius: BorderRadius.circular(20),
+
+        CarouselSlider(
+          options: CarouselOptions(
+            height: 170,
+            viewportFraction: 1.0,
+            enlargeCenterPage: true,
+            autoPlay: true,
+            onPageChanged: (index, reason) {
+              setState(() {
+                _current = index;
+              });
+            },
           ),
+          items: mediaCarousell
+              .map(
+                (media) => Container(
+                  padding: EdgeInsets.symmetric(horizontal: 4),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(15.0),
+                    child: Image.asset(media, fit: BoxFit.fill, width: 1000),
+                  ),
+                ),
+              )
+              .toList(),
         ),
       ],
     );
@@ -265,7 +436,7 @@ class _HomeState extends State<HomeStateful> {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 300,
+          height: 230,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
@@ -283,7 +454,7 @@ class _HomeState extends State<HomeStateful> {
 
   Widget _buildFoodCard(String imagePath, String title) {
     return SizedBox(
-      width: 180,
+      width: 140,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -291,8 +462,8 @@ class _HomeState extends State<HomeStateful> {
             borderRadius: BorderRadius.circular(20),
             child: Image.asset(
               imagePath,
-              width: 180,
-              height: 180,
+              width: 140,
+              height: 140,
               fit: BoxFit.cover,
             ),
           ),
@@ -302,7 +473,7 @@ class _HomeState extends State<HomeStateful> {
             style: const TextStyle(
               color: Colors.black87,
               fontWeight: FontWeight.bold,
-              fontSize: 16,
+              fontSize: 14,
             ),
           ),
 
@@ -313,7 +484,7 @@ class _HomeState extends State<HomeStateful> {
             children: [
               RichText(
                 text: TextSpan(
-                  style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                  style: TextStyle(color: Colors.grey[600], fontSize: 11),
                   children: [
                     const TextSpan(text: "1.5 km"),
                     const TextSpan(text: " | "),
@@ -321,7 +492,7 @@ class _HomeState extends State<HomeStateful> {
                       alignment: PlaceholderAlignment.middle,
                       child: Icon(
                         Icons.star_border_outlined,
-                        size: 14,
+                        size: 13,
                         color: Colors.green,
                       ),
                     ),
@@ -332,7 +503,7 @@ class _HomeState extends State<HomeStateful> {
 
               Icon(
                 Icons.favorite_border_outlined,
-                size: 24,
+                size: 20,
                 color: Colors.green,
               ),
             ],

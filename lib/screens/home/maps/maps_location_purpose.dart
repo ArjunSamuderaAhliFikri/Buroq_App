@@ -83,12 +83,48 @@ class _MapsLocationPurpose extends State<MapsLocationPurpose> {
     });
   }
 
-  void _onMarkerTapped(MarkerId markerId) {
-    // TODO
-  }
-
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: SizedBox(
+          width: 40,
+          height: 40,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(50),
+            child: Image.asset(
+              "assets/images/default-profile.jpg",
+              fit: BoxFit.cover,
+            ),
+          ),
+        ),
+
+        actions: [
+          Container(
+            height: 38,
+            margin: EdgeInsets.only(right: 14),
+            child: TextButton.icon(
+              onPressed: () {},
+              style: TextButton.styleFrom(backgroundColor: Colors.green),
+              label: Text(
+                "Stand By",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+              ),
+              icon: Icon(
+                Icons.power_settings_new,
+                color: Colors.white,
+                size: 20,
+              ),
+            ),
+          ),
+        ],
+      ),
       body: GoogleMap(
         onMapCreated: _onMapCreated,
         initialCameraPosition: CameraPosition(
@@ -118,10 +154,12 @@ class _MapsLocationPurpose extends State<MapsLocationPurpose> {
         compassEnabled: true,
       ),
 
-      bottomNavigationBar: _onTheWayOrder(
-        showBottomNavigationBar,
-        handleShowNavigation,
-      ),
+      bottomNavigationBar: _sendCostumer(false, context),
+
+      // bottomNavigationBar: _onTheWayOrder(
+      //   showBottomNavigationBar,
+      //   handleShowNavigation,
+      // ),
       // bottomNavigationBar: _choiceLocation(context),
 
       // bottomNavigationBar: _searchLocation(
@@ -132,39 +170,625 @@ class _MapsLocationPurpose extends State<MapsLocationPurpose> {
   }
 }
 
+// ANTAR CUSTOMER BOTTOM NAVIGATION BAR
+Widget _sendCostumer(bool isDone, context) {
+  void warningOrder() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        var screenSize = MediaQuery.of(context).size;
+        return Dialog(
+          child: Container(
+            width: screenSize.width * 0.8,
+            height: screenSize.height * 0.5 - 25,
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+            decoration: BoxDecoration(
+              color: Colors.white70,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const Text(
+                  "PERINGATAN!",
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 20,
+                  ),
+                ),
+
+                const SizedBox(height: 2),
+
+                Text(
+                  "Anda belum sampai pada titik jemput!",
+                  style: TextStyle(color: Colors.black54, fontSize: 12),
+                  textAlign: TextAlign.center,
+                ),
+
+                const SizedBox(height: 20),
+
+                const Text(
+                  "Pilih alasan dibawah ini :",
+                  style: TextStyle(color: Colors.black54, fontSize: 14),
+                  textAlign: TextAlign.center,
+                ),
+
+                SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      _buildOption("Permintaan dari pelanggan"),
+                      _buildOption("Titik antar terhalang"),
+                      _buildOption("GPS tidak valid"),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 18),
+
+                SizedBox(
+                  child: Column(
+                    spacing: 12,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 38,
+                        child: TextButton(
+                          onPressed: () {},
+                          style: TextButton.styleFrom(
+                            backgroundColor: Colors.green,
+                          ),
+                          child: Text(
+                            "Lanjutkan",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 38,
+                        child: TextButton(
+                          onPressed: () {},
+                          style: TextButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            side: BorderSide(color: Colors.green, width: 2),
+                          ),
+                          child: Text(
+                            "Kembali",
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  return Container(
+    width: double.infinity,
+    height: 325,
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(30),
+        topRight: Radius.circular(30),
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.grey.withOpacity(0.5),
+          spreadRadius: 5,
+          blurRadius: 7,
+          offset: const Offset(0, 3),
+        ),
+      ],
+    ),
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        _orderByBox(),
+        const SizedBox(height: 8),
+        _pickupInfoBox("Titik Jemput", "5 Menit | 0,5 Km"),
+        const SizedBox(height: 20),
+        SizedBox(
+          height: 48,
+          child: TextButton(
+            onPressed: warningOrder,
+            style: TextButton.styleFrom(backgroundColor: Colors.green),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: 16,
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "> > > >",
+                      style: TextStyle(
+                        color: Colors.black38,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+
+                Text(
+                  isDone ? "Orderan Selesai" : "Antar Costumer",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _buildOption(String infoOption) {
+  return SizedBox(
+    width: double.infinity,
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: 3,
+      children: [
+        Checkbox(
+          onChanged: (bool? status) {},
+          value: false,
+          activeColor: Colors.green,
+          checkColor: Colors.white,
+          fillColor: MaterialStateProperty.resolveWith<Color>((states) {
+            if (states.contains(MaterialState.selected)) {
+              return Colors.green; // Fill color when selected
+            }
+            return Colors.grey; // Fill color when unselected
+          }),
+          overlayColor: MaterialStateProperty.all(
+            Colors.green.withOpacity(0.2),
+          ),
+          splashRadius: 20,
+        ),
+        Text(infoOption, style: TextStyle(color: Colors.black87, fontSize: 14)),
+      ],
+    ),
+  );
+}
+
 // TODO
 // Pickup point - Titik Jemput
 
 Widget _pickupPoint() {
   return Container(
     width: double.infinity,
-    height: 350,
-    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+    height: 425,
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
     decoration: BoxDecoration(
       color: Colors.white,
-      borderRadius: BorderRadius.only(
+      borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(30),
         topRight: Radius.circular(30),
       ),
       boxShadow: [
         BoxShadow(
-          color: Colors.grey.withOpacity(0.5), // Shadow color and opacity
-          spreadRadius: 5, // How far the shadow spreads
-          blurRadius: 7, // How blurry the shadow is
-          offset: Offset(0, 3), // Horizontal and vertical offset of the shadow
+          color: Colors.grey.withOpacity(0.5),
+          spreadRadius: 5,
+          blurRadius: 7,
+          offset: const Offset(0, 3),
         ),
       ],
     ),
-
     child: ListView(
-      scrollDirection: Axis.vertical,
+      padding: EdgeInsets.zero,
       children: [
-        Container(
-          width: double.infinity,
-          padding: EdgeInsets.all(8),
-          decoration: BoxDecoration(color: Colors.blueGrey[50]),
+        _infoOrderDriver(),
+        const SizedBox(height: 8),
+
+        _tarifBox(),
+        const SizedBox(height: 3),
+      ],
+    ),
+  );
+}
+
+Widget _tarifBox() {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    decoration: BoxDecoration(
+      color: const Color.fromARGB(255, 238, 246, 250),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: const [
+        Text(
+          "Tarif (Cash)",
+          style: TextStyle(
+            color: Colors.black87,
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        Text(
+          "Rp16.000",
+          style: TextStyle(
+            color: Colors.black87,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ],
+    ),
+  );
+}
+
+Widget _infoOrderDriver() {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      _orderByBox(),
+      const SizedBox(height: 8),
+      _pickupInfoBox(
+        "Titik Jemput",
+        "Jalan Dhoho No. 717 Mojoroto, Kota Kediri, Jawa Timur, Indonesia dan ketika pasti terjadi",
+      ),
+      _pickupInfoBox(
+        "Titik Antar",
+        "Jalan Dhoho No. 717 Mojoroto, Kota Kediri, Jawa Timur, Indonesia dan ketika pasti terjadi",
+      ),
+    ],
+  );
+}
+
+Widget _orderByBox() {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(16),
+      color: Colors.blueGrey[50],
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            _circleAvatar("AA"),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text(
+                  "Dipesan oleh",
+                  style: TextStyle(color: Colors.black54, fontSize: 12),
+                ),
+                Text(
+                  "Ahmad Ahmaji",
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(
+                Icons.message_outlined,
+                size: 18,
+                color: Colors.black87,
+              ),
+            ),
+            IconButton(
+              onPressed: () {},
+              icon: const Icon(
+                Icons.call_outlined,
+                size: 18,
+                color: Colors.black87,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _pickupInfoBox(String isPoint, String pointInformation) {
+  return Container(
+    margin: EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(16),
+      color: Colors.blueGrey[50],
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        isPoint == "Titik Jemput"
+            ? Icon(Icons.location_on, size: 24, color: Colors.black38)
+            : Icon(Icons.location_on, size: 24, color: Colors.red),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isPoint,
+                style: TextStyle(color: Colors.black54, fontSize: 12),
+              ),
+              Text(
+                "STASIUN DHOHO",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                pointInformation,
+                style: TextStyle(color: Colors.black54, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _circleAvatar(String initials) {
+  return Container(
+    width: 36,
+    height: 36,
+    decoration: BoxDecoration(
+      color: Colors.blueGrey[100],
+      borderRadius: BorderRadius.circular(50),
+    ),
+    child: Center(
+      child: Text(
+        initials,
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+      ),
+    ),
+  );
+}
+
+Widget _pickupPointBottomNav() {
+  return Container(
+    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.grey.withOpacity(0.05), // Shadow color with opacity
+          spreadRadius: 5, // Extends the shadow
+          blurRadius: 7, // Blurs the shadow
+          offset: Offset(0, 3), // Shifts the shadow down by 3 pixels
+        ),
+      ],
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      spacing: 12,
+      children: [
+        IconButton(
+          onPressed: () {},
+          icon: Icon(
+            Icons.cancel_presentation_rounded,
+            size: 32,
+            color: Colors.red,
+          ),
+        ),
+        Expanded(
+          child: TextButton(
+            onPressed: () {},
+            style: TextButton.styleFrom(
+              backgroundColor: Colors.green,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            child: SizedBox(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 16,
+                children: [
+                  Text(
+                    "Terima",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(50),
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                      child: Center(
+                        child: Text(
+                          "8",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _isPickupPoint() {
+  return Container(
+    width: double.infinity,
+    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+    decoration: BoxDecoration(
+      color: const Color.fromARGB(255, 238, 246, 250),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
+      children: [
+        SizedBox(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            spacing: 6,
+            children: [
+              Icon(Icons.location_on, size: 20, color: Colors.red),
+              _roundedIcon("Green Rounded"),
+              _roundedIcon("Green Rounded"),
+              _roundedIcon("Green Rounded"),
+              _roundedIcon("End Point"),
+              _roundedIcon("Grey Rounded"),
+              _roundedIcon("Grey Rounded"),
+              _roundedIcon("Grey Rounded"),
+              _roundedIcon("Grey Rounded"),
+              _roundedIcon("Grey Rounded"),
+              _roundedIcon("End Point"),
+            ],
+          ),
+        ),
+
+        SizedBox(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 4,
+            children: [
+              const Text(
+                "Titik Jemput",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+              ),
+
+              Text(
+                "JALAN RAYA MOJOROTO",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
+                ),
+              ),
+
+              Text(
+                "Jalan Dhoho No. 717 Mojoroto, Kediri Jawa Timur",
+                style: TextStyle(color: Colors.black38, fontSize: 12),
+              ),
+
+              const SizedBox(height: 6),
+
+              const Text(
+                "Titik Antar",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+              ),
+
+              Text(
+                "STASIUN DHOHO",
+                style: TextStyle(
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 18,
+                ),
+              ),
+
+              Text(
+                "Jalan Dhoho No. 717 Mojoroto, Kediri Jawa Timur",
+                style: TextStyle(color: Colors.black38, fontSize: 12),
+              ),
+
+              const SizedBox(height: 3),
+
+              TextButton(
+                onPressed: () {},
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 2.5, horizontal: 16),
+                  backgroundColor: Colors.green,
+                ),
+                child: Text(
+                  "Jarak : 5,40 km",
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _roundedIcon(String isEndPoint) {
+  return Container(
+    width: 10,
+    height: 10,
+    decoration: BoxDecoration(
+      color: isEndPoint == "End Point"
+          ? Colors.white
+          : isEndPoint == "Grey Rounded"
+          ? Colors.grey
+          : Colors.green,
+      borderRadius: BorderRadius.circular(50),
+      border: Border.all(
+        width: isEndPoint == "End Point" ? 2 : 0,
+        color: Colors.green,
+      ),
     ),
   );
 }

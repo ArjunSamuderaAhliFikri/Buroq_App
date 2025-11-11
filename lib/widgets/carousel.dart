@@ -264,60 +264,60 @@
 //                 ),
 //               ),
 
-//               // CarouselSlider(
-//               //   options: CarouselOptions(
-//               //     height: 170,
-//               //     viewportFraction: 1.0,
-//               //     enlargeCenterPage: true,
-//               //     autoPlay: true,
-//               //     onPageChanged: (index, reason) {
-//               //       setState(() {
-//               //         _current = index;
-//               //       });
-//               //     },
-//               //   ),
-//               //   items: mediaCarousell
-//               //       .map(
-//               //         (media) => Container(
-//               //           padding: EdgeInsets.symmetric(horizontal: 4),
-//               //           child: ClipRRect(
-//               //             borderRadius: BorderRadius.circular(15.0),
-//               //             child: Image.asset(
-//               //               media,
-//               //               fit: BoxFit.fill,
-//               //               width: 1000,
-//               //             ),
-//               //           ),
-//               //         ),
-//               //       )
-//               //       .toList(),
-//               // ),
+//               CarouselSlider(
+//                 options: CarouselOptions(
+//                   height: 170,
+//                   viewportFraction: 1.0,
+//                   enlargeCenterPage: true,
+//                   autoPlay: true,
+//                   onPageChanged: (index, reason) {
+//                     setState(() {
+//                       _current = index;
+//                     });
+//                   },
+//                 ),
+//                 items: mediaCarousell
+//                     .map(
+//                       (media) => Container(
+//                         padding: EdgeInsets.symmetric(horizontal: 4),
+//                         child: ClipRRect(
+//                           borderRadius: BorderRadius.circular(15.0),
+//                           child: Image.asset(
+//                             media,
+//                             fit: BoxFit.fill,
+//                             width: 1000,
+//                           ),
+//                         ),
+//                       ),
+//                     )
+//                     .toList(),
+//               ),
 //               SizedBox(height: 14),
 
-//               // Row(
-//               //   mainAxisAlignment: MainAxisAlignment.center,
-//               //   children: mediaCarousell.asMap().entries.map((entry) {
-//               //     return GestureDetector(
-//               //       onTap: () {
-//               //         // You may want to update _current and animate the carousel here
-//               //         // Example: _controller.animateToPage(entry.key);
-//               //       },
-//               //       child: Container(
-//               //         width: 20,
-//               //         height: 6,
-//               //         margin: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-//               //         decoration: BoxDecoration(
-//               //           shape: BoxShape.circle,
-//               //           color:
-//               //               (Theme.of(context).brightness == Brightness.dark
-//               //                       ? Colors.white
-//               //                       : Colors.black)
-//               //                   .withOpacity(_current == entry.key ? 0.9 : 0.4),
-//               //         ),
-//               //       ),
-//               //     );
-//               //   }).toList(),
-//               // ),
+//               Row(
+//                 mainAxisAlignment: MainAxisAlignment.center,
+//                 children: mediaCarousell.asMap().entries.map((entry) {
+//                   return GestureDetector(
+//                     onTap: () {
+//                       // You may want to update _current and animate the carousel here
+//                       // Example: _controller.animateToPage(entry.key);
+//                     },
+//                     child: Container(
+//                       width: 20,
+//                       height: 6,
+//                       margin: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+//                       decoration: BoxDecoration(
+//                         shape: BoxShape.circle,
+//                         color:
+//                             (Theme.of(context).brightness == Brightness.dark
+//                                     ? Colors.white
+//                                     : Colors.black)
+//                                 .withOpacity(_current == entry.key ? 0.9 : 0.4),
+//                       ),
+//                     ),
+//                   );
+//                 }).toList(),
+//               ),
 
 //               // https://blog.logrocket.com/creating-image-carousel-flutter/
 //               SizedBox(height: 14),

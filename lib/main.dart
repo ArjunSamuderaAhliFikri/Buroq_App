@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 // import 'screens/auth/otp_code.dart';
 // import 'screens/auth/register.dart';
 
-// import 'screens/home/home.dart';
+import 'screens/home/home.dart';
 // import 'screens/home/notifications.dart';
 // import 'screens/home/search.dart';
 // import 'screens/home/location.dart';
@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: "MyApp Flutter",
       initialRoute: "/",
-      routes: {"/": (context) => MapsLocationPurpose()},
+      routes: {"/": (context) => HomeStateful()},
     );
   }
 }
